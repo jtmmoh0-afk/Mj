@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 💌</title>
+  <style>
+    :root {
+      --bg: #24050a;
+      --paper: #f7f1e3;
+      --gold: #e6c68b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #4b0c16, var(--bg) 72%);
+      color: var(--paper);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 60px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* الظرف */
+    .envelope-card {
+      width: 100%;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      border: 1px solid rgba(230, 198, 139, 0.25);
+    }
+    .envelope-card img {
+      width: 100%;
+      display: block;
+    }
+    .tap-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(36, 5, 10, 0.85);
+      color: var(--gold);
+      border: 1px solid rgba(230, 198, 139, 0.5);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* المحتوى بعد فتح الظرف */
+    .gift-content {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeUp 0.55s ease;
+    }
+    .gift-content.show {
+      display: flex;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* الرسالة */
+    .letter-box {
+      background: var(--paper);
+      color: #2b1815;
+      border-radius: 14px;
+      padding: 26px 20px;
+      border: 6px solid #e6dcc8;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      white-space: pre-line;
+      line-height: 1.95;
+      font-size: 16.5px;
+      text-align: center;
+    }
+
+    /* العدّاد */
+    .stats {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(230, 198, 139, 0.25);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stats h3 {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 16px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat-card {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+    .stat-num { font-size: 18px; font-weight: 700; color: #fff; }
+    .stat-label { font-size: 12px; color: #ebd7b2; margin-top: 4px; }
+
+    /* الصورة المقسومة */
+    .split-photo {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* بطاقة الموسيقى مع دوران القرص العلوي */
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+    }
+    .player-bg {
+      width: 100%;
+      display: block;
+    }
+    .vinyl-overlay {
+      position: absolute;
+      top: 1.3%;
+      left: 1.6%;
+      width: 18.2%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      animation: spinDisc 7s linear infinite;
+      animation-play-state: paused;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+    .vinyl-overlay.spinning {
+      animation-play-state: running;
+    }
+    .vinyl-overlay img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* مشغل الأغنية */
+    .music-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(230, 198, 139, 0.25);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+    .music-btn {
+      background: #6e1220;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    iframe {
+      width: 100%;
+      height: 210px;
+      border: 0;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- الظرف -->
+    <div class="envelope-card" id="envelopeCard" onclick="openEnvelope()">
+      <img src="envelope.jpg" alt="Happy New Year" />
+      <div class="tap-hint" id="tapHint">اضغط لفتح الظرف 💌</div>
+    </div>
+
+    <!-- الرسالة والصور والموسيقى -->
+    <section class="gift-content" id="giftContent">
+      <article class="letter-box">الى حبيبي وحب حياتي
+كتكوتي💋
+الي قطعه مني وماگدر بدونه ابد 
+الي احب عيونه وضحكته وشخصيته والكياته مالته وياي 
+كل عام وأنت بألف ملياررررر خيررررر ويارب كل عام يجي وانت وياي ونكبر سويه وكل سنواتنا سويه💋
+انتهت سنه حبيتك بيها وراح تبدي سنه جديده احبك بيها اكثر كل سنه حبي يزيد اضعاف تجاهك مستحيل اگدر بدونك صرت جزء من عندي وجزء من ايامي 
+وماراح يجي يوم اتخيل ايامي بدون وجودك وياي
+الله لا يحرمني منك ومن الكياته مالتك 
+احببببكككككككككككككككك كلش هواي واتمنى تبقى وياي العمر كله 
+ابني وحبيبي وروحي وحياتي انت
+اصيرلك ام وحبيبه وكلشي اگدر عليه وعيوني وروحي انطيها الك مادام موجوده يمك
+راح احميك باللي اگدر عليه رغم بعد المسافه بس مع ذلك احس گلبي قريب عليك 
+ومشاعري يمك وبالي يمك 
+اخاف عليك من كلشي واعتبرك قطعة من روحي 
+احب وجودك وياي واحب كلامك واحب هدوئك واحب صفاتك الي تجذبني بكل مرا الك 
+وبكل مرا احبك من جديد وبكل مرا حبي يزيد اضعاف 
+اشوفك اقرب من ابن واقرب من حبيب
+جزء مني حرفيا😔💋
+احبك واحب وجودي وياك 
+واحب كل سنواتي الي وياك
+موجود وياي بكل اوقاتي ووجودك جان شي يخليني افرح اتمنى الله يديمك الي للأبد 
+ولو تشرد لأمريكا هم اجيبك واخليك ابني وحبيبي وماراح اعوفك ولا راح اضيعك 
+لان حبي الحقيقي لگيته وياك 😿🤍
+احبك نونيييي الله لا يحرمني منك
+اممممممممممممممممممممممممواااااح 💋</article>
+
+      <section class="stats">
+        <h3>من 8/8/2024 إلى 1/1/2027</h3>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num">876</div><div class="stat-label">يوم</div></div>
+          <div class="stat-card"><div class="stat-num">21,024</div><div class="stat-label">ساعة</div></div>
+          <div class="stat-card"><div class="stat-num">1,261,440</div><div class="stat-label">دقيقة</div></div>
+          <div class="stat-card"><div class="stat-num">75,686,400</div><div class="stat-label">ثانية</div></div>
+        </div>
+      </section>
+
+      <img class="split-photo" src="split.jpg" alt="صورتنا" />
+
+      <div class="player-wrap">
+        <img class="player-bg" src="player.jpg" alt="بطاقة الموسيقى" />
+        <div class="vinyl-overlay" id="vinylDisc">
+          <img src="split.jpg" alt="القرص الدوار" />
+        </div>
+      </div>
+
+      <section class="music-box">
+        <button class="music-btn" id="spinBtn" onclick="toggleSpin()">💿 تشغيل / إيقاف دوران القرص</button>
+
+        <!-- ملف صوتي مباشر يعمل تلقائياً عند فتح الظرف إذا رفعتِ song.mp3 -->
+        <audio id="bgAudio" loop preload="auto" style="width: 100%; margin-bottom: 10px;">
+          <source src="song.mp3" type="audio/mpeg" />
+        </audio>
+
+        <!-- تضمين يوتيوب يُحدّث تلقائياً عند فتح الظرف -->
+        <iframe
+          id="ytPlayer"
+          src="https://www.youtube.com/embed/rtOvBOTyX00?enablejsapi=1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    let isOpened = false;
+
+    function openEnvelope() {
+      document.getElementById('giftContent').classList.add('show');
+      document.getElementById('tapHint').textContent = 'تم فتح الظرف ✨';
+
+      const disc = document.getElementById('vinylDisc');
+      disc.classList.add('spinning');
+
+      const audio = document.getElementById('bgAudio');
+      if (audio) {
+        audio.play().catch(() => {});
+      }
+
+      const yt = document.getElementById('ytPlayer');
+      if (yt && !isOpened) {
+        yt.src = 'https://www.youtube.com/embed/rtOvBOTyX00?autoplay=1&enablejsapi=1';
+      }
+
+      isOpened = true;
+    }
+
+    function toggleSpin() {
+      const disc = document.getElementById('vinylDisc');
+      const audio = document.getElementById('bgAudio');
+      const spinning = disc.classList.toggle('spinning');
+
+      if (audio) {
+        if (spinning) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
